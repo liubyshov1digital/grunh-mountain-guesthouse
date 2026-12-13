@@ -30,8 +30,10 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Site architecture
-- Keep the seven reference scenes in the home route and shared controls in `src/components/site`; this preserves single-page snap navigation.
-- Keep fictional brand and contact details in `site/data.ts`; this prevents inconsistent identity across the page.
-- Import CDN media through `.asset.json` URLs; this avoids storing downloaded reference media in the repository.
-- Load MapLibre lazily behind ClientOnly; its browser-only rendering must not run during SSR.
-- Keep rental date validation and price calculation in `site/booking-rules.ts` with unit tests; this keeps the calendar's selection and quote consistent.
+- Keep the seven scenes in the home route as an isolated DOM island in `site/reference-markup.ts`; the reference's frame-by-frame engine owns its internal DOM, React owns only its container.
+- Keep scene interactions in `public/reference-runtime/` (deck, ink, carousel, calendar and map modules); this preserves exact timing without React rerenders interrupting animation.
+- Keep fictional identity consistent across reference markup and runtime config; never restore reference owner contacts or booking API calls.
+- Load photos, fonts and flight frames through CDN pointers in `src/assets/reference/` and the runtime media manifest; this keeps binary downloads out of source history.
+- Serve MapLibre's vendored JS, worker and CSS under the runtime vendor folder; executable and stylesheet MIME types must remain correct.
+- Keep date-only rental calculations in `public/reference-runtime/rental-rules.js` with tests; the runtime calendar uses these exact rules.
+- The booking sheet is explicitly non-submitting demo UI until the owner requests live booking and supplies working contacts; never forward visitor information to the reference site's services.

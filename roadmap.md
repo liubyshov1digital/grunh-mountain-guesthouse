@@ -1,4 +1,4 @@
 # Current tasks
-- [x] Match the reference layout and imagery with fictional identifying information.
-- [x] Check navigation, date selection, map and mobile layout.
-- [x] Save changes after all checks pass.
+- [x] Reproduce reference section transitions, menu animation and liquid button effects.
+- [x] Match reference carousel, activity cards, calendar effects and map reveal.
+- [x] Verify desktop and phone interactions, then save changes.
