@@ -154,3 +154,60 @@
     color: var(--color-foreground);
   }
 }
+
+/* ===== Ґрунь design ===== */
+@theme inline {
+  --font-sans: "Montserrat", system-ui, sans-serif;
+  --font-display: "Unbounded", "Montserrat", sans-serif;
+  --color-glass: var(--glass);
+  --color-glass-strong: var(--glass-strong);
+  --color-glass-border: var(--glass-border);
+  --color-ember: var(--ember);
+  --color-ink: var(--ink);
+}
+:root {
+  --background: oklch(0.24 0.012 200);
+  --foreground: oklch(0.98 0.005 90);
+  --muted-foreground: oklch(0.86 0.01 90);
+  --primary: oklch(0.42 0.03 220);
+  --primary-foreground: oklch(0.98 0.005 90);
+  --ember: oklch(0.74 0.12 55);
+  --ink: oklch(0.2 0.01 200);
+  --glass: oklch(1 0 0 / 0.1);
+  --glass-strong: oklch(1 0 0 / 0.18);
+  --glass-border: oklch(1 0 0 / 0.28);
+  --gradient-cta: linear-gradient(100deg, oklch(0.4 0.03 225 / 0.9) 0%, oklch(0.45 0.03 225 / 0.85) 62%, oklch(0.74 0.12 55 / 0.95) 100%);
+  --shadow-glass: 0 20px 50px -20px oklch(0 0 0 / 0.55), inset 0 1px 0 oklch(1 0 0 / 0.25);
+}
+html, body { background: var(--ink); }
+body { font-family: var(--font-sans); }
+
+@utility glass {
+  background: linear-gradient(135deg, oklch(1 0 0 / 0.2), oklch(1 0 0 / 0.06));
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(22px) saturate(140%);
+  box-shadow: var(--shadow-glass);
+}
+@utility btn-cta {
+  background: var(--gradient-cta);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-glass);
+  transition: transform .25s ease, filter .25s ease;
+  &:hover { transform: translateY(-1px); filter: brightness(1.1); }
+}
+@utility snap-root {
+  height: 100svh;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+@keyframes wheel { 0% { transform: translateY(0); opacity: 1 } 80% { transform: translateY(8px); opacity: 0 } 100% { opacity: 0 } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px) } to { opacity: 1; transform: none } }
+.reveal { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+.maplibregl-ctrl-attrib { background: oklch(0 0 0 / .45) !important; color: oklch(1 0 0 / .7); font-size: 10px; }
+.maplibregl-ctrl-attrib a { color: oklch(1 0 0 / .7) !important; }
