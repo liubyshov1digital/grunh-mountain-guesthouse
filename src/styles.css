@@ -159,13 +159,13 @@
    Сайт — пʼять екранів; один свайп (колесо, клавіша) — один екран. Між «горами» й «домом» і далі до «Івана» —
    проліт дрона на балкон кадрами на canvas. Шрифт — лише Fixel (затверджений). Без JS — звичайна сторінка. */
 
-@font-face { font-family: 'Fixel Display'; font-weight: 300; font-style: normal; font-display: swap; src: url("/__l5e/assets-v1/3fb10fe0-74b3-471b-aa2d-99bfcf7461d4/fonts-fixel-fixel-display-300.woff2") format('woff2'); }
-@font-face { font-family: 'Fixel Display'; font-weight: 400; font-style: normal; font-display: swap; src: url("/__l5e/assets-v1/ba8a0b79-fc72-475c-a418-2e5fe14c2297/fonts-fixel-fixel-display-400.woff2") format('woff2'); }
-@font-face { font-family: 'Fixel Display'; font-weight: 700; font-style: normal; font-display: swap; src: url("/__l5e/assets-v1/e122a0ea-10d1-49e1-a585-088df1075e7f/fonts-fixel-fixel-display-700.woff2") format('woff2'); } /* лише перший рядок «Головної» */
-@font-face { font-family: 'Fixel Text'; font-weight: 400; font-style: normal; font-display: swap; src: url("/__l5e/assets-v1/78502d8b-6af8-46a8-a118-bbaf8060c738/fonts-fixel-fixel-text-400.woff2") format('woff2'); }
-@font-face { font-family: 'Fixel Text'; font-weight: 500; font-style: normal; font-display: swap; src: url("/__l5e/assets-v1/c06faead-520d-4cd8-bb71-01b4b1b69a9c/fonts-fixel-fixel-text-500.woff2") format('woff2'); }
-@font-face { font-family: 'Fixel Display'; font-weight: 600; font-style: normal; font-display: swap; src: url("/__l5e/assets-v1/e5e2286c-9ed3-490b-bca4-5a56f787584f/fonts-fixel-fixel-display-600.woff2") format('woff2'); } /* напівжирні — з офіційного змінного Fixel (MacPaw, OFL), для головної за макетом Figma 10.12 */
-@font-face { font-family: 'Fixel Text'; font-weight: 600; font-style: normal; font-display: swap; src: url("/__l5e/assets-v1/ab375eae-6ae4-45f5-abf1-da936d410bfd/fonts-fixel-fixel-text-600.woff2") format('woff2'); }
+@font-face { font-family: 'Fixel Display'; font-weight: 300; font-style: normal; font-display: swap; src: url("/assets/reference/fonts-fixel-fixel-display-300.woff2") format('woff2'); }
+@font-face { font-family: 'Fixel Display'; font-weight: 400; font-style: normal; font-display: swap; src: url("/assets/reference/fonts-fixel-fixel-display-400.woff2") format('woff2'); }
+@font-face { font-family: 'Fixel Display'; font-weight: 700; font-style: normal; font-display: swap; src: url("/assets/reference/fonts-fixel-fixel-display-700.woff2") format('woff2'); } /* лише перший рядок «Головної» */
+@font-face { font-family: 'Fixel Text'; font-weight: 400; font-style: normal; font-display: swap; src: url("/assets/reference/fonts-fixel-fixel-text-400.woff2") format('woff2'); }
+@font-face { font-family: 'Fixel Text'; font-weight: 500; font-style: normal; font-display: swap; src: url("/assets/reference/fonts-fixel-fixel-text-500.woff2") format('woff2'); }
+@font-face { font-family: 'Fixel Display'; font-weight: 600; font-style: normal; font-display: swap; src: url("/assets/reference/fonts-fixel-fixel-display-600.woff2") format('woff2'); } /* напівжирні — з офіційного змінного Fixel (MacPaw, OFL), для головної за макетом Figma 10.12 */
+@font-face { font-family: 'Fixel Text'; font-weight: 600; font-style: normal; font-display: swap; src: url("/assets/reference/fonts-fixel-fixel-text-600.woff2") format('woff2'); }
 
 :root {
   --display: 'Fixel Display', 'Fixel Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -1335,7 +1335,7 @@ html:not(.js) .film { display: none; }
    у стилі знака UNYX: великими, на всю ширину картки (кегль рахує main.js), літери то тонкі, то жирні — змінний Fixel
    (/fonts/fixel/fixel-why-var.woff2, лише літери фрази, вісь товщини 100–900), товщина хвилею перетікає зліва направо;
    «И» лишається тонкою — по її діагоналі котиться помаранчева точка, як по «N» у прикладі. Поза телефоном напису немає. */
-@font-face { font-family: 'Fixel Why'; font-weight: 100 900; font-style: normal; font-display: swap; src: url("/__l5e/assets-v1/082d907c-d965-409a-ad67-cbd8ed9915a0/fonts-fixel-fixel-why-var.woff2") format('woff2'); }
+@font-face { font-family: 'Fixel Why'; font-weight: 100 900; font-style: normal; font-display: swap; src: url("/assets/reference/fonts-fixel-fixel-why-var.woff2") format('woff2'); }
 .why, .why-row { display: none; }
 @media (max-width: 599.98px) and (orientation: portrait) {
   .s-map { --wf: 24px; --wh: max(44px, calc(var(--wf) * 2.12)); --why: calc(var(--wh) + 18px); } /* --wh — висота рядка «фраза + кнопка» */

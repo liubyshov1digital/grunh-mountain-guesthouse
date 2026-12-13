@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { referenceMarkup } from "@/components/site/reference-markup";
-import host from "@/assets/host.webp";
+
+const host = "/assets/host.webp";
 
 export const Route = createFileRoute("/")({
   head: () => ({
