@@ -1,5 +1,5 @@
-import { useEffect, useRef } from "react";
-import maplibregl from "maplibre-gl";
+import { useEffect, useRef, useState } from "react";
+import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { SITE } from "./data";
 
@@ -10,11 +10,13 @@ const PEAKS = [
 ];
 
 export default function MapView() {
+  const [loaded, setLoaded] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
 
   useEffect(() => {
     if (!ref.current) return;
+    maplibregl.setWorkerUrl("https://cdn.jsdelivr.net/npm/maplibre-gl@6.22.0/dist/maplibre-gl-worker.mjs");
     const map = new maplibregl.Map({
       container: ref.current,
       style: {
@@ -32,10 +34,11 @@ export default function MapView() {
       center: [SITE.coords.lng + 0.06, SITE.coords.lat + 0.03],
       zoom: 10.3,
       pitch: 35,
-      scrollZoom: false,
+      scrollZoom: true,
       attributionControl: { compact: false },
     });
     mapRef.current = map;
+    map.on("load", () => setLoaded(true));
 
     const home = document.createElement("div");
     home.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;transform:translateY(-38px)">
@@ -55,7 +58,7 @@ export default function MapView() {
 
   return (
     <>
-      <div ref={ref} className="absolute inset-0" />
+      <div ref={ref} data-testid="location-map" data-loaded={loaded} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
       <div className="absolute bottom-24 right-6 z-10 flex flex-col overflow-hidden rounded-full glass md:right-[max(1.5rem,calc((100vw-1180px)/2))]">
         <button aria-label="Наблизити" onClick={() => mapRef.current?.zoomIn()} className="h-11 w-12 text-2xl font-light text-foreground">+</button>
         <button aria-label="Віддалити" onClick={() => mapRef.current?.zoomOut()} className="h-11 w-12 text-2xl font-light text-foreground">−</button>

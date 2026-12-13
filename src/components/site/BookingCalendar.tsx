@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { SITE } from "./data";
+import { dateKey as key, quoteStay, rangeHasBooked } from "./booking-rules";
 import { ChevronLeft, ChevronRight } from "./Icons";
 
 const MONTHS = ["Січень","Лютий","Березень","Квітень","Травень","Червень","Липень","Серпень","Вересень","Жовтень","Листопад","Грудень"];
 const DOW = ["пн","вт","ср","чт","пт","сб","нд"];
-const key = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
 // Demo booked nights relative to today's month
 const BOOKED_OFFSETS = [[0, 19], [0, 20], [0, 26], [0, 27], [0, 31], [1, 1], [1, 2], [1, 9], [1, 10]];
 
@@ -38,16 +38,12 @@ export function BookingCalendar() {
   const canPrev = view.y > today.getFullYear() || view.m > today.getMonth();
   const shift = (n: number) => { const d = new Date(view.y, view.m + n, 1); setView({ y: d.getFullYear(), m: d.getMonth() }); };
 
-  const rangeHasBooked = (a: Date, b: Date) => {
-    for (let d = new Date(a); d < b; d.setDate(d.getDate() + 1)) if (booked.has(key(d))) return true;
-    return false;
-  };
   const pick = (d: Date) => {
     if (!from || to || d <= from) { if (!booked.has(key(d))) { setFrom(d); setTo(null); } return; }
-    if (rangeHasBooked(from, d)) { setFrom(booked.has(key(d)) ? null : d); setTo(null); return; }
+    if (rangeHasBooked(from, d, booked)) { setFrom(booked.has(key(d)) ? null : d); setTo(null); return; }
     setTo(d);
   };
-  const nights = from && to ? Math.round((to.getTime() - from.getTime()) / 86400000) : 0;
+  const { nights, total } = quoteStay(from, to, SITE.priceNum);
   const fmt = (d: Date) => `${d.getDate()}.${String(d.getMonth() + 1).padStart(2, "0")}`;
   const msg = from && to ? `Добрий день! Хочу забронювати Ґрунь з ${fmt(from)} по ${fmt(to)} (${nights} ноч.)` : "";
 
@@ -82,7 +78,7 @@ export function BookingCalendar() {
           })}
         </div>
         <div className="mt-3 flex gap-5 text-[11px] text-muted-foreground">
-          <span className="flex items-center gap-1.5"><span className="h-px w-3 bg-foreground/60" />зайнято</span>
+          <span className="flex items-center gap-1.5"><span className="h-px w-3 bg-foreground/60" />зайнято · демо</span>
           <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-foreground" />ваші ночі</span>
         </div>
       </div>
@@ -92,7 +88,7 @@ export function BookingCalendar() {
             {!from ? "Коли заїжджаєте?" : !to ? "Коли виїжджаєте?" : `${fmt(from)} — ${fmt(to)} · ${nights} ноч.`}
           </div>
           <div className="text-xs text-muted-foreground">
-            {from && to ? `Разом ${(nights * SITE.priceNum).toLocaleString("uk-UA")} ₴ · весь дім` : `Весь дім · ${SITE.price} за ніч`}
+            {from && to ? `Разом ${total.toLocaleString("uk-UA")} ₴ · весь дім` : `Весь дім · ${SITE.price} за ніч`}
           </div>
         </div>
         <a aria-disabled={!to} href={to ? `${SITE.telegram}?text=${encodeURIComponent(msg)}` : undefined} target="_blank" rel="noreferrer"

@@ -157,8 +157,8 @@
 
 /* ===== Ґрунь design ===== */
 @theme inline {
-  --font-sans: "Montserrat", system-ui, sans-serif;
-  --font-display: "Unbounded", "Montserrat", sans-serif;
+  --font-sans: "Fixel Text", system-ui, sans-serif;
+  --font-display: "Fixel Display", system-ui, sans-serif;
   --color-glass: var(--glass);
   --color-glass-strong: var(--glass-strong);
   --color-glass-border: var(--glass-border);
@@ -211,3 +211,96 @@ body { font-family: var(--font-sans); }
 .reveal { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
 .maplibregl-ctrl-attrib { background: oklch(0 0 0 / .45) !important; color: oklch(1 0 0 / .7); font-size: 10px; }
 .maplibregl-ctrl-attrib a { color: oklch(1 0 0 / .7) !important; }
+
+@font-face { font-family: "Fixel Display"; font-weight: 300; font-style: normal; font-display: swap; src: url("/__l5e/assets-v1/e7120ce0-ea0e-4bfa-855b-b62b70b1dbb5/fixel-display-300.woff2") format("woff2"); }
+@font-face { font-family: "Fixel Display"; font-weight: 400; font-style: normal; font-display: swap; src: url("/__l5e/assets-v1/73598f84-15db-4433-9761-51e4f5d11d7a/fixel-display-400.woff2") format("woff2"); }
+@font-face { font-family: "Fixel Display"; font-weight: 700; font-style: normal; font-display: swap; src: url("/__l5e/assets-v1/5bf1a95c-8bd2-4f11-9fff-d00edf4ac409/fixel-display-700.woff2") format("woff2"); }
+@font-face { font-family: "Fixel Text"; font-weight: 400; font-style: normal; font-display: swap; src: url("/__l5e/assets-v1/358078ad-ba38-442d-ac86-a8a2170fc224/fixel-text-400.woff2") format("woff2"); }
+@font-face { font-family: "Fixel Text"; font-weight: 500; font-style: normal; font-display: swap; src: url("/__l5e/assets-v1/091568ba-21f4-4a33-af07-28968681ad31/fixel-text-500.woff2") format("woff2"); }
+
+/* Reference composition */
+.scene-wrap h2 { font-family: var(--font-display); font-weight:400; text-transform:uppercase; font-size:clamp(30px,3.4vw,48px); letter-spacing:.03em; line-height:1.2; }
+.scene-wrap > div > div:first-child:has(+ h2) { display:none; }
+.hero-layout { display:grid; grid-template-columns: 540px 340px; width:880px; max-width:100%; align-items:start; }
+.hero-layout h1 { grid-column:1/-1; grid-row:1; display:flex; flex-direction:column; font-family:var(--font-display); text-transform:uppercase; font-size:clamp(36px,4.6vw,66px); line-height:1.12; letter-spacing:.03em; }
+.hero-layout h1 strong { font-weight:700; font-size:1.1em; }
+.hero-layout h1 span { white-space:nowrap; }
+.hero-proof { grid-column:2; grid-row:1; align-self:start; margin:8px 0 0 18px; }
+.hero-description { grid-column:1; margin-top:30px; padding-right:24px; font-size:18px; line-height:1.35; }
+.hero-action { grid-column:2; margin-top:30px; height:70px; text-transform:uppercase; font-size:26px; letter-spacing:.05em; }
+#holovna .scene-wrap { transform:translateY(13vh); }
+.nav-bar { position:relative; min-height:58px; }
+.menu-trigger { position:absolute; left:50%; transform:translateX(-50%); }
+.house-layout { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start; transform:translateY(11vh); }
+.house-saying { align-self:start; margin-top:-90px; text-transform:uppercase; font-family:var(--font-display); font-size:clamp(26px,3vw,42px); white-space:nowrap; }
+.house-saying strong,.house-saying em { display:block; }
+.house-saying em { font-weight:300; font-size:.87em; }
+.house-card h2 { font-size:clamp(28px,2.7vw,40px); }
+.house-card .grid > div { padding:10px; border-radius:10px; }
+.complex-layout { display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px; align-items:center; }
+.complex-title { grid-column:1/-1; margin-bottom:18px; }
+.complex-photo-a,.complex-photo-b { width:100%; height:480px; object-fit:cover; border-radius:26px; border:1px solid var(--glass-border); }
+.complex-photo-b { transform:translateY(60px); }
+.complex-card { padding:28px; }
+.host-layout { display:grid; grid-template-columns:32% 68%; align-items:center; }
+.host-portrait { z-index:2; height:610px; margin-top:-80px; }
+.host-portrait > img { height:100%; object-fit:cover; }
+.host-panel { margin-left:-54px; padding:40px 40px 40px 94px; }
+#vidpochynok .scene-wrap { transform:translateY(4vh); }
+#vidpochynok h2 { font-size:clamp(30px,3vw,44px); }
+@media (min-width:900px) {
+  #holovna .scene-wrap { padding-left:24px; }
+  #daty .scene-wrap { transform:translateY(8vh); }
+}
+@media (max-width:1199px) {
+  .hero-layout { grid-template-columns:60% 40%; width:900px; }
+  .hero-layout h1 { font-size:4.5vw; }
+  .hero-proof { margin-left:4px; }
+  .hero-proof img { width:45px; height:45px; }
+  .hero-proof > div:last-child { font-size:16px; }
+  .hero-action { height:62px; font-size:22px; }
+}
+@media (max-width:899px) {
+  .scene-wrap { padding-top:110px; padding-bottom:100px; }
+  .host-layout { gap:0; }
+  .host-portrait { height:480px; }
+  .host-panel { padding:28px 24px 28px 78px; }
+  .complex-photo-a,.complex-photo-b { height:340px; }
+  .complex-card { padding:20px; }
+  .complex-card h3 { font-size:24px; }
+}
+@media (max-width:599px) {
+  .snap-root { scroll-snap-type:y proximity; }
+  .scene-wrap { padding:110px 16px 90px; }
+  .hero-layout { display:flex; flex-direction:column; width:100%; }
+  .hero-layout h1 { font-size:clamp(33px,8.3vw,49px); order:1; }
+  .hero-layout h1 span { white-space:normal; max-width:360px; }
+  .hero-proof { order:2; margin:22px 0 0; }
+  .hero-description { order:3; font-size:16px; padding-right:0; margin-top:20px; }
+  .hero-action { order:4; width:100%; margin-top:24px; height:56px; font-size:21px; }
+  #holovna .scene-wrap,#vidpochynok .scene-wrap { transform:none; }
+  .nav-bar { padding:8px 16px; min-height:54px; }
+  .nav-bar a:first-child span.font-display { font-size:17px; }
+  .nav-bar a:first-child span:last-child { font-size:7px; }
+  .menu-trigger { left:48%; }
+  .menu-trigger span span { width:9px; height:9px; }
+  .nav-bar .btn-cta { padding:0 12px; }
+  .house-layout { display:flex; flex-direction:column; transform:none; gap:20px; }
+  .house-saying { margin-top:0; font-size:clamp(18px,4.7vw,26px); }
+  .house-card { padding:22px; width:100%; }
+  .house-card h2 { font-size:27px; }
+  .house-card .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .house-card .border-t { flex-wrap:wrap; }
+  .complex-layout { grid-template-columns:1fr 1fr; gap:12px; }
+  .complex-title { font-size:30px; margin-bottom:6px; }
+  .complex-photo-a,.complex-photo-b { height:260px; border-radius:20px; }
+  .complex-photo-b { transform:translateY(20px); }
+  .complex-card { grid-column:1/-1; margin-top:24px; }
+  .host-layout { display:flex; flex-direction:column; gap:0; }
+  .host-portrait { width:82%; height:410px; margin:0; }
+  .host-panel { margin:-30px 0 0; padding:52px 22px 22px; width:100%; }
+  .host-panel h2 { font-size:30px; }
+  .host-panel .mt-8 { margin-top:20px; }
+  .fixed.bottom-0 > div { padding-left:16px; padding-right:16px; }
+}
+@media (prefers-reduced-motion:reduce) { .reveal { animation:none; } .snap-root { scroll-behavior:auto; } }

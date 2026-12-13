@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Site architecture
+- Keep the seven reference scenes in the home route and shared controls in `src/components/site`; this preserves single-page snap navigation.
+- Keep fictional brand and contact details in `site/data.ts`; this prevents inconsistent identity across the page.
+- Import CDN media through `.asset.json` URLs; this avoids storing downloaded reference media in the repository.
+- Load MapLibre lazily behind ClientOnly; its browser-only rendering must not run during SSR.
+- Keep rental date validation and price calculation in `site/booking-rules.ts` with unit tests; this keeps the calendar's selection and quote consistent.
